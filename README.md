@@ -176,7 +176,12 @@ a simulated browser form, and is scored on precision (every value actually chang
 accuracy, over-clarification, unsafe changes and p50/p95 latency. Each run writes
 `evals/results/<model>-<time>.md|json`. Results so far (Apple M5, 10 cores, 24 GB):
 
-<!-- EVAL-RESULTS -->
+| Model | What was measured | Result |
+|---|---|---|
+| Oracle (perfect extraction) | all 34 cases, through the real API and planner | 100% precision and recall, 0 unsafe changes; runs in CI (`tests/test_evals.py`) |
+| `llama3:latest` 8B | all 34 cases, **before** the value-grounding check | 73% precision, 88% recall, 4 unsafe changes; p50 14 s, p95 76 s per message ([report](services/assistant/evals/results/ollama-chat-llama3-latest-20261221-003138.md)) |
+| `qwen3:14b`, thinking off | one real message in the browser, after the check | filled exactly the 5 fields stated, nothing invented; 38 s including model load. Full 34-case run still to do. |
+| `qwen3.8:27b` | one message | no answer within 5 minutes: 18 GB does not fit this Mac's GPU memory |
 
 These are measurements of a small suite on one machine, not production claims. Latency excludes browser
 rendering and host API latency.
