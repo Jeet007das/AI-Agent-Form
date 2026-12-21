@@ -6,9 +6,10 @@ and event paths, and asks only for what is missing or ambiguous. The person revi
 form's **own Submit button**. The assistant never submits, saves, signs or publishes anything.
 
 The chat is docked in its own column beside the form, so it never covers the page, and each field shows how it
-gets its data (static list, dynamic API list, dependent list, remote search, conditional). **New here? Start with
-[docs/INTEGRATION_GUIDE.md](docs/INTEGRATION_GUIDE.md)**: architecture, code walkthrough, integration steps for React
-and Angular, and the switch to Azure OpenAI.
+gets its data (static list, dynamic API list, dependent list, remote search, conditional). **New here?** Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the POC explained (what it is, how one message
+flows, design decisions, what was built and what is open), then
+[docs/INTEGRATION_GUIDE.md](docs/INTEGRATION_GUIDE.md) for the code walkthrough, integration steps for React and
+Angular, and the switch to Azure OpenAI.
 
 Three independently built tender forms (React, Angular, Vue) run with one SDK bundle and one backend. Neither
 holds a list of their fields: a renamed, removed or added field is discovered at runtime, and a value that no
@@ -180,7 +181,7 @@ accuracy, over-clarification, unsafe changes and p50/p95 latency. Each run write
 |---|---|---|
 | Oracle (perfect extraction) | all 34 cases, through the real API and planner | 100% precision and recall, 0 unsafe changes; runs in CI (`tests/test_evals.py`) |
 | `llama3:latest` 8B | all 34 cases, **before** the value-grounding check | 73% precision, 88% recall, 4 unsafe changes; p50 14 s, p95 76 s per message ([report](services/assistant/evals/results/ollama-chat-llama3-latest-20261221-003138.md)) |
-| `qwen3:14b`, thinking off | one real message in the browser, after the check | filled exactly the 5 fields stated, nothing invented; 38 s including model load. Full 34-case run still to do. |
+| `qwen3:14b`, thinking off (`LLM_REASONING_EFFORT=none`) | all 34 cases, **after** the value-grounding check | **97.8% precision** (meets the 95% target), 90% recall, 100% clarification accuracy, 0 unsafe changes, 29/34 cases fully correct; p50 8.0 s, p95 22.4 s per message ([report](services/assistant/evals/results/ollama-chat-qwen3-14b-20261221-173518.md)). Weakest area: values for conditional fields that only appear after an earlier answer (recall 43%). |
 | `qwen3.8:27b` | one message | no answer within 5 minutes: 18 GB does not fit this Mac's GPU memory |
 
 These are measurements of a small suite on one machine, not production claims. Latency excludes browser

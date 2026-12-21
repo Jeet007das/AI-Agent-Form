@@ -24,7 +24,7 @@ import time
 from collections import defaultdict
 from datetime import date, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal, cast
 
 import httpx
 
@@ -36,6 +36,7 @@ from evals.forms import VirtualForm
 TODAY = date(2026, 12, 20)
 RESULTS = Path(__file__).with_name("results")
 TARGET_PRECISION = 0.95
+Effort = Literal["", "none", "minimal", "low", "medium", "high"]
 
 
 class OracleProvider(Provider):
@@ -265,7 +266,7 @@ def report(meta: dict[str, Any], summary: dict[str, Any], by_tag: dict[str, dict
         f"# Evaluation: {meta['model']}",
         "",
         f"Run {meta['started']} · {summary['cases']} cases, {summary['messages']} messages · today fixed at "
-        f"{TODAY.isoformat()} · lookup provider: none",
+        f"{TODAY.isoformat()} · lookup provider: none · reasoning effort: {meta['reasoning_effort']}",
         "",
         "Hardware: " + ", ".join(f"{k} {v}" for k, v in meta["hardware"].items()),
         *(
@@ -323,7 +324,12 @@ def report(meta: dict[str, Any], summary: dict[str, Any], by_tag: dict[str, dict
 
 
 async def evaluate(
-    cases: list[Case], model: str = "oracle", base_url: str = "", llm_timeout: float = 180, progress: bool = False
+    cases: list[Case],
+    model: str = "oracle",
+    base_url: str = "",
+    llm_timeout: float = 180,
+    progress: bool = False,
+    reasoning_effort: Effort = "",
 ) -> list[dict]:
     """Runs cases through a fresh in-process assistant app and returns one scored row per case."""
     real = model != "oracle"
@@ -333,6 +339,7 @@ async def evaluate(
         llm_model=model if real else "mock",
         llm_base_url=base_url if real else "",
         llm_timeout_seconds=llm_timeout,
+        llm_reasoning_effort=reasoning_effort,  # explicit, so .env cannot change what is measured
         llm_max_retries=0,
         lookup_provider="none",
         rate_limit_turns_per_minute=100_000,
@@ -362,13 +369,20 @@ async def main() -> int:
     parser.add_argument("--base-url", default="http://127.0.0.1:11434", help="model API base for local providers")
     parser.add_argument("--cases", default="*", help="glob over case ids")
     parser.add_argument("--timeout", type=float, default=180)
+    parser.add_argument(
+        "--reasoning-effort",
+        default="",
+        choices=["", "none", "minimal", "low", "medium", "high"],
+        help="as LLM_REASONING_EFFORT: none = a local thinking model answers directly",
+    )
     parser.add_argument("--no-write", action="store_true", help="print only; do not write evals/results")
     args = parser.parse_args()
 
     cases = [c for c in CASES if fnmatch.fnmatch(c.id, args.cases)]
     real = args.model != "oracle"
     started = datetime.now().isoformat(timespec="seconds")
-    rows = await evaluate(cases, args.model, args.base_url, args.timeout, progress=True)
+    effort = cast(Effort, args.reasoning_effort)
+    rows = await evaluate(cases, args.model, args.base_url, args.timeout, progress=True, reasoning_effort=effort)
 
     summary = summarise(rows)
     tags: dict[str, list[dict]] = defaultdict(list)
@@ -378,6 +392,7 @@ async def main() -> int:
     by_tag = {t: summarise(rs) for t, rs in tags.items()}
     meta = {
         "model": args.model,
+        "reasoning_effort": args.reasoning_effort or "provider default",
         "started": started,
         "hardware": hardware(),
         "model_details": await model_details(args.model, args.base_url) if real else {},
