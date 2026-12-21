@@ -1,0 +1,383 @@
+{
+  "$defs": {
+    "AddRowOp": {
+      "additionalProperties": false,
+      "properties": {
+        "field_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Field Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "add_row",
+          "default": "add_row",
+          "title": "Op",
+          "type": "string"
+        },
+        "row_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "title": "Row Id",
+          "type": "string"
+        },
+        "source": {
+          "default": "conversation",
+          "enum": [
+            "conversation",
+            "clarification",
+            "manual",
+            "undo"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "value": {
+          "additionalProperties": true,
+          "title": "Value",
+          "type": "object"
+        }
+      },
+      "required": [
+        "field_id",
+        "row_id",
+        "value"
+      ],
+      "title": "AddRowOp",
+      "type": "object"
+    },
+    "ClearFieldOp": {
+      "additionalProperties": false,
+      "properties": {
+        "field_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Field Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "clear_field",
+          "default": "clear_field",
+          "title": "Op",
+          "type": "string"
+        },
+        "source": {
+          "default": "conversation",
+          "enum": [
+            "conversation",
+            "clarification",
+            "manual",
+            "undo"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field_id"
+      ],
+      "title": "ClearFieldOp",
+      "type": "object"
+    },
+    "DeleteRowOp": {
+      "additionalProperties": false,
+      "properties": {
+        "field_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Field Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "delete_row",
+          "default": "delete_row",
+          "title": "Op",
+          "type": "string"
+        },
+        "row_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "title": "Row Id",
+          "type": "string"
+        },
+        "source": {
+          "default": "conversation",
+          "enum": [
+            "conversation",
+            "clarification",
+            "manual",
+            "undo"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field_id",
+        "row_id"
+      ],
+      "title": "DeleteRowOp",
+      "type": "object"
+    },
+    "PatchChange": {
+      "description": "Human-readable summary line for one operation (before/after for review and undo).",
+      "properties": {
+        "after": {
+          "default": null,
+          "title": "After"
+        },
+        "after_display": {
+          "default": "",
+          "title": "After Display",
+          "type": "string"
+        },
+        "before": {
+          "default": null,
+          "title": "Before"
+        },
+        "before_display": {
+          "default": "",
+          "title": "Before Display",
+          "type": "string"
+        },
+        "destructive": {
+          "default": false,
+          "title": "Destructive",
+          "type": "boolean"
+        },
+        "field_id": {
+          "title": "Field Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "op": {
+          "title": "Op",
+          "type": "string"
+        },
+        "overwrite": {
+          "default": false,
+          "title": "Overwrite",
+          "type": "boolean"
+        },
+        "row_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Row Id"
+        }
+      },
+      "required": [
+        "op",
+        "field_id",
+        "label"
+      ],
+      "title": "PatchChange",
+      "type": "object"
+    },
+    "SetFieldOp": {
+      "additionalProperties": false,
+      "properties": {
+        "field_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Field Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "set_field",
+          "default": "set_field",
+          "title": "Op",
+          "type": "string"
+        },
+        "source": {
+          "default": "conversation",
+          "enum": [
+            "conversation",
+            "clarification",
+            "manual",
+            "undo"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value"
+        }
+      },
+      "required": [
+        "field_id",
+        "value"
+      ],
+      "title": "SetFieldOp",
+      "type": "object"
+    },
+    "SetSelectionOp": {
+      "additionalProperties": false,
+      "properties": {
+        "field_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Field Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "set_selection",
+          "default": "set_selection",
+          "title": "Op",
+          "type": "string"
+        },
+        "source": {
+          "default": "conversation",
+          "enum": [
+            "conversation",
+            "clarification",
+            "manual",
+            "undo"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "value": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Value",
+          "type": "array"
+        }
+      },
+      "required": [
+        "field_id",
+        "value"
+      ],
+      "title": "SetSelectionOp",
+      "type": "object"
+    },
+    "UpdateRowOp": {
+      "additionalProperties": false,
+      "properties": {
+        "field_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Field Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "update_row",
+          "default": "update_row",
+          "title": "Op",
+          "type": "string"
+        },
+        "row_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "title": "Row Id",
+          "type": "string"
+        },
+        "source": {
+          "default": "conversation",
+          "enum": [
+            "conversation",
+            "clarification",
+            "manual",
+            "undo"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "value": {
+          "additionalProperties": true,
+          "title": "Value",
+          "type": "object"
+        }
+      },
+      "required": [
+        "field_id",
+        "row_id",
+        "value"
+      ],
+      "title": "UpdateRowOp",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "base_revision": {
+      "minimum": 0,
+      "title": "Base Revision",
+      "type": "integer"
+    },
+    "form_id": {
+      "title": "Form Id",
+      "type": "string"
+    },
+    "operations": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "add_row": "#/$defs/AddRowOp",
+            "clear_field": "#/$defs/ClearFieldOp",
+            "delete_row": "#/$defs/DeleteRowOp",
+            "set_field": "#/$defs/SetFieldOp",
+            "set_selection": "#/$defs/SetSelectionOp",
+            "update_row": "#/$defs/UpdateRowOp"
+          },
+          "propertyName": "op"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/SetFieldOp"
+          },
+          {
+            "$ref": "#/$defs/ClearFieldOp"
+          },
+          {
+            "$ref": "#/$defs/SetSelectionOp"
+          },
+          {
+            "$ref": "#/$defs/AddRowOp"
+          },
+          {
+            "$ref": "#/$defs/UpdateRowOp"
+          },
+          {
+            "$ref": "#/$defs/DeleteRowOp"
+          }
+        ]
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Operations",
+      "type": "array"
+    },
+    "patch_id": {
+      "title": "Patch Id",
+      "type": "string"
+    },
+    "requires_confirmation": {
+      "default": false,
+      "title": "Requires Confirmation",
+      "type": "boolean"
+    },
+    "schema_version": {
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "summary": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/PatchChange"
+      },
+      "title": "Summary",
+      "type": "array"
+    }
+  },
+  "required": [
+    "patch_id",
+    "form_id",
+    "schema_version",
+    "base_revision",
+    "operations"
+  ],
+  "title": "FormPatch",
+  "type": "object"
+}

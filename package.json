@@ -1,0 +1,39 @@
+{
+  "name": "conversational-form-assistant",
+  "private": true,
+  "description": "Plug-and-play conversational assistant for existing React, Angular and Vue forms (POC v3)",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "tests/e2e"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build:sdk": "npm run build -w @form-assistant/ui",
+    "build:apps": "npm run build -w react-overview && npm run build -w angular-technical && npm run build -w vue-commercial",
+    "build": "npm run build:sdk && npm run build:apps",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint packages apps/react-overview apps/vue-commercial/src apps/angular-technical/src tests infra/gateway",
+    "format": "prettier --write \"packages/*/src/**/*.{ts,css}\" \"apps/*/src/**/*.{ts,tsx,vue,css,html}\" \"tests/e2e/**/*.ts\" infra/gateway",
+    "format:check": "prettier --check \"packages/*/src/**/*.{ts,css}\" \"apps/*/src/**/*.{ts,tsx,vue,css,html}\" \"tests/e2e/**/*.ts\" infra/gateway",
+    "test": "npm run test -w @form-assistant/ui",
+    "test:e2e": "npm run test -w e2e",
+    "gateway": "node infra/gateway/server.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.5",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "jsdom": "29.1.1",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}

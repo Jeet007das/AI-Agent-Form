@@ -1,0 +1,142 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "candidates": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "clarification_question": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "field_id": {
+            "type": "string"
+          },
+          "needs_clarification": {
+            "type": "boolean"
+          },
+          "value": {
+            "type": "string"
+          },
+          "values": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "field_id",
+          "value",
+          "values",
+          "evidence",
+          "needs_clarification",
+          "clarification_question"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "clear_fields": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence": {
+            "type": "string"
+          },
+          "field_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "field_id",
+          "evidence"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "intent": {
+      "enum": [
+        "fill_form",
+        "correction",
+        "question",
+        "submit_request",
+        "other"
+      ],
+      "type": "string"
+    },
+    "reply": {
+      "type": "string"
+    },
+    "row_operations": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "cells": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "column_id": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "column_id",
+                "value"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "field_id": {
+            "type": "string"
+          },
+          "op": {
+            "enum": [
+              "add_row",
+              "update_row",
+              "delete_row"
+            ],
+            "type": "string"
+          },
+          "row_ref": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "op",
+          "field_id",
+          "row_ref",
+          "cells",
+          "evidence"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "unknown_information": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "intent",
+    "candidates",
+    "row_operations",
+    "clear_fields",
+    "unknown_information",
+    "reply"
+  ],
+  "type": "object"
+}

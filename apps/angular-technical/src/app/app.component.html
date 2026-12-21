@@ -1,0 +1,338 @@
+<header class="appbar">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Tender Desk</a>
+  <nav class="appnav" aria-label="Forms">
+    <a href="/react/">Tender overview</a>
+    <a href="/angular/" aria-current="page">Technical bid</a>
+    <a href="/vue/">Commercial bid</a>
+  </nav>
+  <span class="release">Release A</span>
+</header>
+
+<div class="workspace">
+  <main class="page">
+    <div class="crumbs">Tenders / Bids / Technical</div>
+    <h1 id="form-title" class="page-title">Technical bid</h1>
+    <p class="page-lead">
+      Describe the equipment offered and how it meets the tender's requirements. Declarations and documents are
+      completed by the bidder.
+    </p>
+    <div class="legend" aria-hidden="true">
+      <span class="tag tag-static">Static list</span>
+      <span class="tag tag-dynamic">Dynamic · API</span>
+      <span class="tag tag-dependent">Depends on parent</span>
+      <span class="tag tag-search">Remote search</span>
+      <span class="tag tag-conditional">Conditional</span>
+      <span class="tag tag-manual">Manual only</span>
+    </div>
+    @if (outcome(); as o) {
+      @if (o.ok) {
+        <div class="banner ok" role="status">
+          <div>
+            <strong>Submitted</strong>Reference <code>{{ o.text }}</code>
+          </div>
+        </div>
+      } @else {
+        <div class="banner bad" role="alert">
+          <div><strong>Not submitted</strong>{{ o.text }}</div>
+        </div>
+      }
+    }
+
+    <form #formEl id="technical-form" aria-labelledby="form-title" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <section class="section" aria-label="Tender">
+        <h2>Tender</h2>
+        <div class="grid">
+          <div class="field" data-kind="search">
+            <label for="tender">Tender<span class="req" aria-hidden="true">*</span></label>
+            <app-search-control inputId="tender" kind="tenders" formControlName="tender" [required]="true" />
+            @if (error("tender"); as e) {
+              <span class="error">{{ e }}</span>
+            }
+          </div>
+          <div class="field" data-kind="dependent">
+            <label for="package">Package<span class="req" aria-hidden="true">*</span></label>
+            <select
+              id="package"
+              class="input"
+              formControlName="package"
+              required
+              [attr.aria-busy]="loading().packages || null"
+            >
+              <option value="">{{ form.controls.tender.value ? "Choose…" : "Choose a tender first" }}</option>
+              @for (p of packages(); track p.id) {
+                <option [value]="p.id">{{ p.label }}</option>
+              }
+            </select>
+            @if (error("package"); as e) {
+              <span class="error">{{ e }}</span>
+            }
+          </div>
+          <div class="field" data-kind="search">
+            <label for="technical_lead">Technical lead<span class="req" aria-hidden="true">*</span></label>
+            <app-search-control
+              inputId="technical_lead"
+              kind="employees"
+              formControlName="technical_lead"
+              [required]="true"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Equipment offered">
+        <h2>Equipment offered</h2>
+        <div class="grid">
+          <div class="field" data-kind="static">
+            <label for="equipment_category">Equipment category<span class="req" aria-hidden="true">*</span></label>
+            <select id="equipment_category" class="input" formControlName="equipment_category" required>
+              <option value="">Choose…</option>
+              <option value="pump">Pump</option>
+              <option value="motor">Motor</option>
+              <option value="panel">Control panel</option>
+            </select>
+          </div>
+          <div class="field" data-kind="dependent">
+            <label for="manufacturer">Manufacturer<span class="req" aria-hidden="true">*</span></label>
+            <app-search-control
+              inputId="manufacturer"
+              kind="vendors"
+              formControlName="manufacturer"
+              [required]="true"
+              [parent]="form.controls.equipment_category.value"
+              disabledHint="Choose a category first"
+            />
+          </div>
+          <div class="field" data-kind="dependent">
+            <label for="model">Model<span class="req" aria-hidden="true">*</span></label>
+            <select
+              id="model"
+              class="input"
+              formControlName="model"
+              required
+              [attr.aria-busy]="loading().models || null"
+            >
+              <option value="">
+                {{ form.controls.manufacturer.value ? "Choose…" : "Choose a manufacturer first" }}
+              </option>
+              @for (m of models(); track m.id) {
+                <option [value]="m.id">{{ m.label }}</option>
+              }
+            </select>
+          </div>
+          <fieldset class="field span-2" role="group" data-kind="dynamic" style="border: 0; padding: 0; margin: 0">
+            <legend class="field-label" style="margin-bottom: 6px">Applicable standards</legend>
+            <input
+              class="input"
+              data-assistant-ignore
+              aria-label="Filter standards"
+              placeholder="Filter standards"
+              style="margin-bottom: 10px"
+              [value]="standardsFilter()"
+              (input)="standardsFilter.set($any($event.target).value)"
+            />
+            <div class="choices">
+              @for (s of visibleStandards(); track s.id) {
+                <label class="pill"
+                  ><input
+                    type="checkbox"
+                    [value]="s.id"
+                    [checked]="isStandard(s.id)"
+                    (change)="toggleStandard(s.id, $any($event.target).checked)"
+                  />
+                  {{ s.label }}</label
+                >
+              }
+            </div>
+            @if (error("standards"); as e) {
+              <span class="error">{{ e }}</span>
+            }
+          </fieldset>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Compliance">
+        <h2>Compliance</h2>
+        <div class="grid">
+          <div class="field" data-kind="static">
+            <label for="compliance_status">Compliance status<span class="req" aria-hidden="true">*</span></label>
+            <select id="compliance_status" class="input" formControlName="compliance_status" required>
+              <option value="">Choose…</option>
+              <option value="compliant">Compliant</option>
+              <option value="deviation">Deviation</option>
+              <option value="na">Not applicable</option>
+            </select>
+          </div>
+          @if (form.controls.compliance_status.value === "deviation") {
+            <div class="field span-2" data-kind="conditional">
+              <label for="deviation_reason">Deviation reason<span class="req" aria-hidden="true">*</span></label>
+              <textarea
+                id="deviation_reason"
+                class="input"
+                formControlName="deviation_reason"
+                required
+                maxlength="500"
+              ></textarea>
+              @if (error("deviation_reason"); as e) {
+                <span class="error">{{ e }}</span>
+              }
+            </div>
+          }
+          <div class="field">
+            <label for="lead_time_weeks">Lead time (weeks)<span class="req" aria-hidden="true">*</span></label>
+            <div class="affix">
+              <input
+                id="lead_time_weeks"
+                class="input"
+                type="number"
+                min="1"
+                max="52"
+                required
+                formControlName="lead_time_weeks"
+              /><span class="unit">weeks</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="warranty_months">Warranty (months)<span class="req" aria-hidden="true">*</span></label>
+            <div class="affix">
+              <input
+                id="warranty_months"
+                class="input"
+                type="number"
+                min="0"
+                max="120"
+                required
+                formControlName="warranty_months"
+              /><span class="unit">months</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Equipment list">
+        <h2>Equipment list</h2>
+        <div class="table-wrap">
+          <table class="table" aria-label="Equipment">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Model</th>
+                <th scope="col">Quantity</th>
+                <th scope="col">UOM</th>
+                <th scope="col">Remarks</th>
+                <th scope="col"><span class="sr-only">Remove</span></th>
+              </tr>
+            </thead>
+            <tbody #equipmentBody>
+              @for (row of equipment.controls; track row.controls.row_key.value; let i = $index) {
+                <tr [formGroup]="row" [attr.data-row-key]="row.controls.row_key.value">
+                  <td style="min-width: 220px">
+                    <app-search-control
+                      [inputId]="'item-' + row.controls.row_key.value"
+                      kind="catalog"
+                      formControlName="item"
+                      [required]="true"
+                    />
+                  </td>
+                  <td><input class="input" formControlName="model" style="width: 130px" /></td>
+                  <td>
+                    <input
+                      class="input"
+                      type="number"
+                      min="1"
+                      required
+                      formControlName="quantity"
+                      style="width: 90px"
+                    />
+                  </td>
+                  <td>
+                    <select class="input" formControlName="uom" required style="width: 100px">
+                      <option value="">—</option>
+                      @for (u of uoms(); track u.id) {
+                        <option [value]="u.id">{{ u.label }}</option>
+                      }
+                    </select>
+                  </td>
+                  <td><input class="input" formControlName="remarks" maxlength="200" /></td>
+                  <td>
+                    <button type="button" class="icon-btn" aria-label="Remove row" (click)="removeEquipmentRow(i)">
+                      ×
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <button type="button" class="link-btn" (click)="addEquipmentRow()">+ Add equipment row</button>
+      </section>
+
+      <section class="section" aria-label="Requirements">
+        <h2>Requirements</h2>
+        <div class="table-wrap">
+          <table class="table" aria-label="Requirements">
+            <thead>
+              <tr>
+                <th scope="col">Requirement</th>
+                <th scope="col">Response</th>
+                <th scope="col">Evidence</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of requirements.controls; track row.controls.requirement_id.value) {
+                <tr [formGroup]="row" [attr.data-row-key]="row.controls.requirement_id.value">
+                  <td>
+                    <strong>{{ row.controls.requirement_id.value }}</strong>
+                    <div class="hint">{{ row.controls.statement.value }}</div>
+                  </td>
+                  <td>
+                    <select class="input" formControlName="response">
+                      <option value="">Choose…</option>
+                      <option value="complies">Complies</option>
+                      <option value="partial">Partially complies</option>
+                      <option value="not_complies">Does not comply</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select class="input" formControlName="evidence">
+                      <option value="">None</option>
+                      @for (d of documents(); track d.id) {
+                        <option [value]="d.id">{{ d.label }}</option>
+                      }
+                    </select>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Declaration">
+        <h2>Declaration</h2>
+        <div class="grid">
+          <div class="field" data-kind="dynamic">
+            <label for="document">Supporting document</label>
+            <input id="document" type="file" class="input" style="padding-top: 8px" />
+          </div>
+          <div class="field" data-kind="manual" data-assistant="manual-only">
+            <span class="field-label">Bidder declaration</span>
+            <label class="pill"
+              ><input type="checkbox" formControlName="attestation" /> I confirm this technical bid is accurate</label
+            >
+            @if (error("attestation"); as e) {
+              <span class="error">{{ e }}</span>
+            }
+          </div>
+        </div>
+      </section>
+
+      <div class="actionbar">
+        <div class="actionbar-inner">
+          <span class="status">{{ submitting() ? "Submitting…" : "Review the bid, then submit." }}</span>
+          <button type="submit" class="btn btn-primary" [disabled]="submitting()">Submit technical bid</button>
+        </div>
+      </div>
+    </form>
+  </main>
+  <aside #dock class="dock" aria-label="Assistant"></aside>
+</div>

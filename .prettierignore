@@ -1,0 +1,5 @@
+archive
+**/dist
+**/dist-b
+**/.angular
+**/test-results

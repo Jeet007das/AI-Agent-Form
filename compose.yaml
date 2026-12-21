@@ -1,0 +1,86 @@
+# The whole demo in containers. From the repository root, with .env filled in (see .env.example):
+#   docker compose up --build        → http://localhost:8090
+# Ollama keeps running on the host; containers reach it at host.docker.internal. For a cloud provider set LLM_MODEL
+# and its credentials in .env, and COMPOSE_LLM_BASE_URL= (empty) or to the provider endpoint.
+# Optional read-only MCP lookup facade: set LOOKUP_PROVIDER=mcp and MCP_API_TOKEN in .env, then
+#   docker compose --profile mcp up --build
+# Without the profile the assistant uses the widget search only (or LOOKUP_PROVIDER=host for direct host lookups).
+name: form-assistant
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: host_demo
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d host_demo"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  host-api:
+    build:
+      context: .
+      dockerfile: services/host-api/Dockerfile
+    environment:
+      HOST_DATABASE_URL: postgresql://app:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/host_demo
+      HOST_LATENCY_MS: ${HOST_LATENCY_MS:-250}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  assistant:
+    build:
+      context: .
+      dockerfile: services/assistant/Dockerfile
+    env_file: .env # LLM_MODEL, provider credentials, session and rate limits
+    environment:
+      LLM_BASE_URL: ${COMPOSE_LLM_BASE_URL-http://host.docker.internal:11434}
+      HOST_API_URL: http://host-api:8200
+      MCP_URL: http://mcp-lookup:8300/mcp
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+
+  mcp-lookup:
+    profiles: ["mcp"]
+    build:
+      context: .
+      dockerfile: services/mcp-lookup/Dockerfile
+    environment:
+      APP_ENV: ${APP_ENV:-local}
+      HOST_API_URL: http://host-api:8200
+      MCP_API_TOKEN: ${MCP_API_TOKEN:-}
+      MCP_ALLOWED_HOSTS: mcp-lookup:*,127.0.0.1:*,localhost:*
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    restart: unless-stopped
+    depends_on:
+      host-api:
+        condition: service_healthy
+    # Internal only: no published port. Only the assistant calls it.
+
+  gateway:
+    build:
+      context: .
+      dockerfile: infra/nginx/Dockerfile
+    ports:
+      - "127.0.0.1:${GATEWAY_PORT:-8090}:8080"
+    restart: unless-stopped
+    depends_on:
+      host-api:
+        condition: service_healthy
+      assistant:
+        condition: service_healthy
+
+volumes:
+  pgdata:

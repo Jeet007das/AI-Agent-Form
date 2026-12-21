@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tender Desk · Conversational form assistant</title>
+    <link rel="stylesheet" href="/landing.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <span class="brand"><span class="mark" aria-hidden="true"></span>Tender Desk</span>
+      <span class="tag">Demo environment · synthetic data</span>
+    </header>
+    <main>
+      <p class="eyebrow">Conversational form assistant · POC v3</p>
+      <h1>Three existing forms. One assistant that reads them live.</h1>
+      <p class="lead">
+        Each form below is an ordinary app built with its own framework, validation and Submit button. The same
+        assistant bundle is mounted on all of them. It discovers the fields on screen, fills them through each
+        framework's normal events, asks about anything missing or unclear, and leaves submitting to you.
+      </p>
+
+      <section class="cards" aria-label="Forms">
+        <a class="card" href="/react/">
+          <span class="fw">React · React Hook Form</span>
+          <h2>Tender overview</h2>
+          <p>
+            Remote organisation search with look-alike names, State → District → Office cascade, joint-venture fields
+            that appear on demand.
+          </p>
+          <code
+            >Open tender, civil works, Orion Engineering in West Bengal, North 24 Parganas, delivery 30 days, no
+            JV.</code
+          >
+        </a>
+        <a class="card" href="/angular/">
+          <span class="fw">Angular · Reactive Forms</span>
+          <h2>Technical bid</h2>
+          <p>
+            Tender and package cascade, vendor-scoped models, standards multi-select, equipment grid with an explicit
+            Add row, manual-only declaration.
+          </p>
+          <code
+            >Use pump package A, 12 centrifugal pumps, model P-200, warranty 24 months. Add a motor row with quantity
+            2.</code
+          >
+        </a>
+        <a class="card" href="/vue/">
+          <span class="fw">Vue 3 · v-model</span>
+          <h2>Commercial bid / BOQ</h2>
+          <p>
+            Tax region → tax code cascade, BOQ lines with host-calculated totals in exact decimals, conditional
+            discount.
+          </p>
+          <code>Add 12 units of P-200 at INR 45,000 each under tax code GST18, payment in 30 days.</code>
+        </a>
+      </section>
+
+      <section class="drift" aria-label="Release B">
+        <h2>Release B (UI drift)</h2>
+        <p>
+          The same apps after a normal release: Project title renamed to Project description, Notes removed, a mandatory
+          Funding source added, payment option 45 days changed to 40 days. Same assistant, no changes.
+        </p>
+        <p class="links">
+          <a href="/react-b/">Tender overview, release B</a><a href="/vue-b/">Commercial bid, release B</a>
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

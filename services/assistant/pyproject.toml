@@ -1,0 +1,47 @@
+[project]
+name = "form-assistant-service"
+version = "0.3.0"
+description = "Conversational form assistant agent: FastAPI + LangGraph + LiteLLM"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "pydantic>=2.9",
+  "pydantic-settings>=2.6",
+  "langgraph>=1.0",
+  "litellm>=1.60",
+  "httpx>=0.28",
+  "python-dateutil>=2.9",
+  "python-dotenv>=1.0",
+  "mcp==2.4.0",  # optional MCP lookup provider (LOOKUP_PROVIDER=mcp); imported lazily
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.8", "mypy>=1.13", "types-python-dateutil"]
+# Optional tracing (app/telemetry.py): enabled only when OTEL_EXPORTER_OTLP_ENDPOINT is set.
+otel = [
+  "opentelemetry-sdk>=1.30",
+  "opentelemetry-exporter-otlp-proto-http>=1.30",
+  "opentelemetry-instrumentation-fastapi>=0.51b0",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ASYNC", "S", "RUF"]
+ignore = ["S101", "B008", "RUF001", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/llm.py" = ["E501"]  # prompt prose
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+check_untyped_defs = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"

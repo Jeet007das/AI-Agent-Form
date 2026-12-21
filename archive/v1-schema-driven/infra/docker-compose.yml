@@ -1,0 +1,65 @@
+# Local/staging stack. From the repository root:
+#   docker compose --env-file .env -f infra/docker-compose.yml up --build
+# Then open http://localhost:8080. Ollama keeps running on the host; containers reach it at host.docker.internal.
+name: ai-form-assistant
+
+x-backend: &backend
+  build:
+    context: ..
+    dockerfile: backend/Dockerfile
+  env_file: ../.env
+  environment:
+    DATABASE_URL: postgresql+psycopg://app:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/form_assistant
+    LLM_BASE_URL: ${COMPOSE_LLM_BASE_URL:-http://host.docker.internal:11434}
+    CORS_ORIGINS: http://localhost:8080
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: form_assistant
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d form_assistant"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # One-off migration job: Alembic + LangGraph checkpoint tables + form seed. Never run from every replica.
+  migrate:
+    <<: *backend
+    command: ["python", "-m", "app.cli", "migrate"]
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  backend:
+    <<: *backend
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  pgdata:

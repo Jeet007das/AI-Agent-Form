@@ -1,0 +1,37 @@
+{
+  "description": "One Server-Sent Event. `type` is the SSE event name; `data` is its JSON payload.",
+  "properties": {
+    "data": {
+      "additionalProperties": true,
+      "title": "Data",
+      "type": "object"
+    },
+    "id": {
+      "title": "Id",
+      "type": "integer"
+    },
+    "type": {
+      "enum": [
+        "status",
+        "assistant_message",
+        "clarification",
+        "patch_ready",
+        "patch_applied",
+        "patch_superseded",
+        "review",
+        "submitted",
+        "error",
+        "done"
+      ],
+      "title": "Type",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "type",
+    "data"
+  ],
+  "title": "SseEvent",
+  "type": "object"
+}

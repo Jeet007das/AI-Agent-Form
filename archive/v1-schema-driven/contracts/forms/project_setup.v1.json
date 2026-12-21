@@ -1,0 +1,138 @@
+{
+  "form_id": "project_setup",
+  "version": "1.0",
+  "title": "Project Setup",
+  "description": "Register a new field project with its schedule, scope and planned activities.",
+  "fields": [
+    {
+      "field_id": "project_name",
+      "type": "text",
+      "label": "Project name",
+      "required": true,
+      "constraints": { "min_length": 3, "max_length": 120 }
+    },
+    {
+      "field_id": "description",
+      "type": "textarea",
+      "label": "Description",
+      "constraints": { "max_length": 2000 }
+    },
+    {
+      "field_id": "start_date",
+      "type": "date",
+      "label": "Start date",
+      "required": true
+    },
+    {
+      "field_id": "end_date",
+      "type": "date",
+      "label": "End date",
+      "required": true
+    },
+    {
+      "field_id": "project_type",
+      "type": "select",
+      "label": "Project type",
+      "required": true,
+      "options": [
+        { "value": "drilling", "label": "Drilling" },
+        { "value": "survey", "label": "Survey" }
+      ]
+    },
+    {
+      "field_id": "drilling_depth_m",
+      "type": "number",
+      "label": "Target drilling depth (m)",
+      "help": "Shown and required only for drilling projects.",
+      "ask": "What is the target drilling depth in metres?",
+      "constraints": { "min": 1, "max": 15000, "precision": 0 },
+      "visible_when": { "field": "project_type", "op": "eq", "value": "drilling" },
+      "required_when": { "field": "project_type", "op": "eq", "value": "drilling" }
+    },
+    {
+      "field_id": "regions",
+      "type": "multi_select",
+      "label": "Regions",
+      "constraints": { "max_items": 5 },
+      "options": [
+        { "value": "north_sea", "label": "North Sea" },
+        { "value": "gulf_of_mexico", "label": "Gulf of Mexico" },
+        { "value": "middle_east", "label": "Middle East" },
+        { "value": "west_africa", "label": "West Africa" },
+        { "value": "asia_pacific", "label": "Asia Pacific" }
+      ]
+    },
+    {
+      "field_id": "requires_approval",
+      "type": "checkbox",
+      "label": "Requires approval"
+    },
+    {
+      "field_id": "approval_justification",
+      "type": "textarea",
+      "label": "Approval justification",
+      "help": "Required when the project needs approval.",
+      "ask": "Why does this project need approval?",
+      "constraints": { "min_length": 10, "max_length": 1000 },
+      "visible_when": { "field": "requires_approval", "op": "eq", "value": true },
+      "required_when": { "field": "requires_approval", "op": "eq", "value": true }
+    },
+    {
+      "field_id": "owner",
+      "type": "autocomplete",
+      "label": "Project owner",
+      "option_source": "owners"
+    },
+    {
+      "field_id": "activities",
+      "type": "table",
+      "label": "Activities",
+      "help": "At least one planned activity.",
+      "ask": "Which activities does the project include? A name and, if you know it, the duration in days is enough.",
+      "constraints": { "min_rows": 1, "max_rows": 50 },
+      "columns": [
+        {
+          "column_id": "activity_name",
+          "type": "text",
+          "label": "Activity",
+          "required": true,
+          "constraints": { "min_length": 2, "max_length": 80 }
+        },
+        {
+          "column_id": "duration_days",
+          "type": "number",
+          "label": "Duration (days)",
+          "constraints": { "min": 1, "max": 365, "precision": 0 }
+        },
+        {
+          "column_id": "status",
+          "type": "select",
+          "label": "Status",
+          "default": "planned",
+          "options": [
+            { "value": "planned", "label": "Planned" },
+            { "value": "in_progress", "label": "In progress" },
+            { "value": "done", "label": "Done" }
+          ]
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "date_order",
+      "kind": "date_compare",
+      "left": "end_date",
+      "operator": "gte",
+      "right": "start_date",
+      "message": "The end date must be on or after the start date."
+    },
+    {
+      "rule_id": "unique_activity_names",
+      "kind": "table_unique",
+      "table": "activities",
+      "column": "activity_name",
+      "message": "Each activity needs a different name."
+    }
+  ]
+}

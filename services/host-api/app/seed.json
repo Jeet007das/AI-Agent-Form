@@ -1,0 +1,141 @@
+{
+  "_note": "Synthetic, fictional master data for the demo host application. Not real tenders, companies or tax advice.",
+  "tenders": [
+    {"id": "TND-2027-014", "label": "Water pump station upgrade, Barasat", "detail": "Open · closes Feb 2027"},
+    {"id": "TND-2027-022", "label": "Rural road resurfacing, Nadia", "detail": "Open · closes Mar 2027"},
+    {"id": "TND-2027-031", "label": "Pump house electrical works", "detail": "Limited · closes Feb 2027"},
+    {"id": "TND-2027-045", "label": "Treatment plant control panels", "detail": "Open · closes Apr 2027"},
+    {"id": "TND-2026-098", "label": "Water pump procurement (2026)", "detail": "Archived", "active": false}
+  ],
+  "organizations": [
+    {"id": "ORG-101", "label": "Orion Engineering Pvt Ltd", "detail": "Kolkata · GSTIN 19AAACO1234F1Z5"},
+    {"id": "ORG-102", "label": "Orion Engineering Works", "detail": "Pune · GSTIN 27AAFCO9876K1Z2"},
+    {"id": "ORG-103", "label": "Bharat Hydro Systems", "detail": "Howrah · GSTIN 19AABCB4321M1Z9"},
+    {"id": "ORG-104", "label": "Ganga Civil Contractors", "detail": "Durgapur · GSTIN 19AADCG7788P1Z1"},
+    {"id": "ORG-105", "label": "Delta Infra Projects", "detail": "Siliguri · GSTIN 19AAECD5566Q1Z3"},
+    {"id": "ORG-106", "label": "Sundarban Pumps & Motors", "detail": "Kolkata · GSTIN 19AAFCS1122R1Z7"}
+  ],
+  "states": [
+    {"id": "WB", "label": "West Bengal"},
+    {"id": "OD", "label": "Odisha"},
+    {"id": "MH", "label": "Maharashtra"},
+    {"id": "KA", "label": "Karnataka"}
+  ],
+  "districts": [
+    {"id": "N24P", "label": "North 24 Parganas", "parent": "WB"},
+    {"id": "S24P", "label": "South 24 Parganas", "parent": "WB"},
+    {"id": "NAD", "label": "Nadia", "parent": "WB"},
+    {"id": "HWH", "label": "Howrah", "parent": "WB"},
+    {"id": "KOL", "label": "Kolkata", "parent": "WB"},
+    {"id": "KHD", "label": "Khordha", "parent": "OD"},
+    {"id": "CTC", "label": "Cuttack", "parent": "OD"},
+    {"id": "PUN", "label": "Pune", "parent": "MH"},
+    {"id": "MUM", "label": "Mumbai Suburban", "parent": "MH"},
+    {"id": "BLR", "label": "Bengaluru Urban", "parent": "KA"},
+    {"id": "MYS", "label": "Mysuru", "parent": "KA"}
+  ],
+  "offices": [
+    {"id": "OFF-BRS", "label": "Barasat Divisional Office", "parent": "N24P"},
+    {"id": "OFF-BKP", "label": "Barrackpore Sub-divisional Office", "parent": "N24P"},
+    {"id": "OFF-ALP", "label": "Alipore Divisional Office", "parent": "S24P"},
+    {"id": "OFF-KNG", "label": "Krishnanagar Office", "parent": "NAD"},
+    {"id": "OFF-HWH", "label": "Howrah Municipal Works", "parent": "HWH"},
+    {"id": "OFF-KMC", "label": "Kolkata Central Stores", "parent": "KOL"},
+    {"id": "OFF-BBS", "label": "Bhubaneswar Office", "parent": "KHD"},
+    {"id": "OFF-CTC", "label": "Cuttack Office", "parent": "CTC"},
+    {"id": "OFF-PUN", "label": "Pune Office", "parent": "PUN"},
+    {"id": "OFF-MUM", "label": "Mumbai Office", "parent": "MUM"},
+    {"id": "OFF-BLR", "label": "Bengaluru Office", "parent": "BLR"},
+    {"id": "OFF-MYS", "label": "Mysuru Office", "parent": "MYS"}
+  ],
+  "packages": [
+    {"id": "PKG-A", "label": "Package A: centrifugal pumps", "parent": "TND-2027-014"},
+    {"id": "PKG-B", "label": "Package B: motors and drives", "parent": "TND-2027-014"},
+    {"id": "PKG-C", "label": "Package C: control panels", "parent": "TND-2027-014"},
+    {"id": "PKG-E1", "label": "Electrical package 1", "parent": "TND-2027-031"},
+    {"id": "PKG-P1", "label": "Panels lot 1", "parent": "TND-2027-045"}
+  ],
+  "employees": [
+    {"id": "EMP-201", "label": "Ananya Sen", "detail": "Mechanical lead"},
+    {"id": "EMP-202", "label": "Rahul Verma", "detail": "Electrical lead"},
+    {"id": "EMP-203", "label": "Ananya Iyer", "detail": "Process engineer"},
+    {"id": "EMP-204", "label": "Farhan Ali", "detail": "QA manager"}
+  ],
+  "vendors": [
+    {"id": "VEN-KSB", "label": "Kirloskar Brothers", "parent": "pump"},
+    {"id": "VEN-GRF", "label": "Grundfos India", "parent": "pump"},
+    {"id": "VEN-XYL", "label": "Xylem Water Solutions", "parent": "pump"},
+    {"id": "VEN-CGP", "label": "CG Power", "parent": "motor"},
+    {"id": "VEN-ABB", "label": "ABB India", "parent": "motor"},
+    {"id": "VEN-SCH", "label": "Schneider Electric", "parent": "panel"},
+    {"id": "VEN-LNT", "label": "L&T Electrical", "parent": "panel"}
+  ],
+  "models": [
+    {"id": "MOD-P200", "label": "P-200 centrifugal pump", "parent": "VEN-KSB"},
+    {"id": "MOD-P250", "label": "P-250 centrifugal pump", "parent": "VEN-KSB"},
+    {"id": "MOD-NB80", "label": "NB 80 end-suction pump", "parent": "VEN-GRF"},
+    {"id": "MOD-P200G", "label": "P-200G centrifugal pump", "parent": "VEN-GRF"},
+    {"id": "MOD-E1510", "label": "e-1510 centrifugal pump", "parent": "VEN-XYL"},
+    {"id": "MOD-M15", "label": "M-15 induction motor", "parent": "VEN-CGP"},
+    {"id": "MOD-M3BP", "label": "M3BP motor", "parent": "VEN-ABB"},
+    {"id": "MOD-PRISMA", "label": "Prisma control panel", "parent": "VEN-SCH"},
+    {"id": "MOD-LT1", "label": "LT-1 control panel", "parent": "VEN-LNT"}
+  ],
+  "standards": [
+    {"id": "STD-IS1520", "label": "IS 1520: horizontal centrifugal pumps"},
+    {"id": "STD-ISO9906", "label": "ISO 9906: pump acceptance tests"},
+    {"id": "STD-ISO5199", "label": "ISO 5199: centrifugal pumps, class II"},
+    {"id": "STD-IEC60034", "label": "IEC 60034: rotating electrical machines"},
+    {"id": "STD-IS325", "label": "IS 325: three-phase induction motors"},
+    {"id": "STD-IEC61439", "label": "IEC 61439: low-voltage switchgear assemblies"}
+  ],
+  "catalog": [
+    {"id": "SKU-P200", "label": "P-200 centrifugal pump", "detail": "SKU-P200 · Nos", "attrs": {"uom": "NOS", "category": "pump"}},
+    {"id": "SKU-P250", "label": "P-250 centrifugal pump", "detail": "SKU-P250 · Nos", "attrs": {"uom": "NOS", "category": "pump"}},
+    {"id": "SKU-M15", "label": "M-15 induction motor, 15 kW", "detail": "SKU-M15 · Nos", "attrs": {"uom": "NOS", "category": "motor"}},
+    {"id": "SKU-M30", "label": "M-30 induction motor, 30 kW", "detail": "SKU-M30 · Nos", "attrs": {"uom": "NOS", "category": "motor"}},
+    {"id": "SKU-CP10", "label": "CP-10 pump control panel", "detail": "SKU-CP10 · Set", "attrs": {"uom": "SET", "category": "panel"}},
+    {"id": "SKU-VLV100", "label": "Gate valve DN100", "detail": "SKU-VLV100 · Nos", "attrs": {"uom": "NOS", "category": "pump"}},
+    {"id": "SKU-PIPE150", "label": "HDPE pipe, 150 mm", "detail": "SKU-PIPE150 · Metre", "attrs": {"uom": "M", "category": "pump"}}
+  ],
+  "uoms": [
+    {"id": "NOS", "label": "Nos"},
+    {"id": "SET", "label": "Set"},
+    {"id": "M", "label": "Metre"},
+    {"id": "KG", "label": "Kg"}
+  ],
+  "tax_regions": [
+    {"id": "TR-WB", "label": "West Bengal (intra-state)"},
+    {"id": "TR-IS", "label": "Inter-state"},
+    {"id": "TR-EXP", "label": "Export (zero-rated)"}
+  ],
+  "tax_codes": [
+    {"id": "GST18", "label": "GST18 (18%)", "parent": "TR-WB", "attrs": {"rate": "0.18"}},
+    {"id": "GST12", "label": "GST12 (12%)", "parent": "TR-WB", "attrs": {"rate": "0.12"}},
+    {"id": "GST5", "label": "GST5 (5%)", "parent": "TR-WB", "attrs": {"rate": "0.05"}},
+    {"id": "IGST18", "label": "IGST18 (18%)", "parent": "TR-IS", "attrs": {"rate": "0.18"}},
+    {"id": "IGST12", "label": "IGST12 (12%)", "parent": "TR-IS", "attrs": {"rate": "0.12"}},
+    {"id": "ZR0", "label": "ZR0 (0%)", "parent": "TR-EXP", "attrs": {"rate": "0"}}
+  ],
+  "suppliers": [
+    {"id": "SUP-301", "label": "Kirloskar Brothers Ltd", "detail": "Pune"},
+    {"id": "SUP-302", "label": "Grundfos Pumps India", "detail": "Chennai"},
+    {"id": "SUP-303", "label": "Sundarban Pumps & Motors", "detail": "Kolkata"},
+    {"id": "SUP-304", "label": "Orion Engineering Pvt Ltd", "detail": "Kolkata"}
+  ],
+  "addresses": [
+    {"id": "ADR-1", "label": "Barasat Pump Station, Barasat 700124", "detail": "North 24 Parganas, WB"},
+    {"id": "ADR-2", "label": "Central Stores, Kolkata 700001", "detail": "Kolkata, WB"},
+    {"id": "ADR-3", "label": "Howrah Yard, Howrah 711101", "detail": "Howrah, WB"}
+  ],
+  "documents": [
+    {"id": "DOC-1", "label": "P-200 pump datasheet.pdf"},
+    {"id": "DOC-2", "label": "ISO 9906 test certificate.pdf"},
+    {"id": "DOC-3", "label": "Factory audit report.pdf"}
+  ],
+  "requirements": [
+    {"id": "REQ-01", "label": "Pumps shall conform to IS 1520"},
+    {"id": "REQ-02", "label": "Motors shall be IE3 efficiency class or better"},
+    {"id": "REQ-03", "label": "Factory acceptance test shall be witnessed"}
+  ]
+}

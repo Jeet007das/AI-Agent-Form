@@ -1,0 +1,28 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# node
+node_modules/
+dist/
+dist-b/
+.angular/
+*.tsbuildinfo
+coverage/
+test-results/
+playwright-report/
+
+# os / editors
+.DS_Store
+.idea/
+.vscode/

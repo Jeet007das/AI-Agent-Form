@@ -1,0 +1,19 @@
+{
+  "name": "vue-commercial",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit -p tsconfig.json && vite build --mode release-a && vite build --mode release-b",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@demo/theme": "1.0.0",
+    "@form-assistant/ui": "0.3.0",
+    "vue": "3.5.48"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.1.2",
+    "vue-tsc": "3.4.3"
+  }
+}

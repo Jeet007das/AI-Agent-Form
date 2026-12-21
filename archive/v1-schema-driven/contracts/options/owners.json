@@ -1,0 +1,14 @@
+{
+  "source": "owners",
+  "description": "Demo owner directory. In production this provider would call the organisation's user directory.",
+  "options": [
+    { "value": "usr_priya_nair", "label": "Priya Nair", "email": "priya.nair@example.com" },
+    { "value": "usr_alex_chen", "label": "Alex Chen", "email": "alex.chen@example.com" },
+    { "value": "usr_alex_morgan", "label": "Alex Morgan", "email": "alex.morgan@example.com" },
+    { "value": "usr_fatima_khan", "label": "Fatima Khan", "email": "fatima.khan@example.com" },
+    { "value": "usr_lars_eriksen", "label": "Lars Eriksen", "email": "lars.eriksen@example.com" },
+    { "value": "usr_amara_okafor", "label": "Amara Okafor", "email": "amara.okafor@example.com" },
+    { "value": "usr_diego_ramirez", "label": "Diego Ramirez", "email": "diego.ramirez@example.com" },
+    { "value": "usr_mei_tanaka", "label": "Mei Tanaka", "email": "mei.tanaka@example.com" }
+  ]
+}
